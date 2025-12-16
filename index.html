@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hex Life</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="life" aria-label="Hex Life canvas"></canvas>
+
+    <div id="ui">
+      <section class="panel top-left" id="controlPanel" aria-label="Controls">
+        <header class="panel-header">
+          <div class="panel-title">Hex Life</div>
+
+          <button id="panelToggle" class="icon-btn" type="button" aria-label="Minimize panel" aria-expanded="true" title="Minimize">
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+        </header>
+
+        <div id="panelBody">
+          <div class="block">
+            <div class="block-title">Rules</div>
+
+            <div class="rules">
+              <div class="rules-group">
+                <div class="rules-row-label">Alive → next</div>
+                <div class="rule-grid" id="surviveRow" aria-label="Survival rules"></div>
+              </div>
+
+              <div class="rules-group">
+                <div class="rules-row-label">Dead → next</div>
+                <div class="rule-grid" id="birthRow" aria-label="Birth rules"></div>
+              </div>
+            </div>
+
+            <div class="hint">Top row: survive. Bottom row: born. Neighbor counts: 0–6.</div>
+          </div>
+
+          <div class="block">
+            <div class="block-title">Draw</div>
+
+            <div class="draw-controls">
+              <label class="switch">
+                <input id="drawMode" type="checkbox" />
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-label">Draw mode</span>
+              </label>
+
+              <button class="btn btn-secondary" id="brushMode" type="button">Brush: Toggle</button>
+            </div>
+
+            <div class="file-controls">
+              <button class="btn" id="downloadBtn" type="button">Download</button>
+
+              <label class="btn btn-secondary file-btn" for="loadInput">
+                Load
+                <input id="loadInput" type="file" accept=".lifehex,.bin,application/octet-stream" />
+              </label>
+
+              <button class="btn btn-secondary" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="block stats" id="stats" aria-label="Stats"></div>
+        </div>
+      </section>
+
+      <footer class="bottom-bar" aria-label="Simulation speed">
+        <button class="speed" data-speed="0" type="button">Stop</button>
+        <button class="speed" data-speed="1" type="button">1x</button>
+        <button class="speed" data-speed="2" type="button">2x</button>
+        <button class="speed" data-speed="4" type="button">4x</button>
+        <button class="speed" data-speed="8" type="button">8x</button>
+      </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
